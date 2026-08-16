@@ -52,4 +52,7 @@ module.exports = {
   // Power Automate / Flow constants
   FLOW_API_ENDPOINT: 'https://api.flow.microsoft.com',
   FLOW_SCOPE: 'https://service.flow.microsoft.com/.default',
+
+  // LinkedIn digest (via Outlook notification email — no LinkedIn login)
+  LINKEDIN_FOLDER_NAME: 'LinkedIn',
 };

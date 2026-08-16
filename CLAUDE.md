@@ -18,6 +18,7 @@ This is a modular MCP (Model Context Protocol) server that provides Claude with 
 - **Outlook** - Email, calendar, folders, rules
 - **OneDrive** - Files, folders, sharing
 - **Power Automate** - Flows, environments, runs
+- **LinkedIn digest** - Summarize LinkedIn notification email from Outlook (no LinkedIn login)
 
 ### Core Structure
 - `index.js` - Main entry point that combines all module tools and handles MCP protocol
@@ -33,6 +34,7 @@ Each module exports tools and handlers:
 - `rules/` - Email rules management
 - `onedrive/` - OneDrive operations (list, search, download, upload, share, folder ops)
 - `power-automate/` - Flow operations (list environments, list/run/toggle flows, run history)
+- `linkedin/` - LinkedIn digest from Outlook mail plus pasted feed items
 - `utils/` - Shared utilities including Graph API client and OData helpers
 
 ### Key Components
