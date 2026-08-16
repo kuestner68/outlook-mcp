@@ -9,6 +9,7 @@ A comprehensive MCP (Model Context Protocol) server that connects Claude with Mi
 - **Outlook** - Email, calendar, folders, and rules
 - **OneDrive** - Files, folders, search, and sharing
 - **Power Automate** - Flows, environments, and run history
+- **LinkedIn digest** - Daily summary of LinkedIn notification email in Outlook (no LinkedIn password)
 
 ## Directory Structure
 
@@ -52,6 +53,13 @@ A comprehensive MCP (Model Context Protocol) server that connects Claude with Mi
 │   ├── upload-large.js      # Chunked upload (>4MB)
 │   ├── share.js             # Create sharing link
 │   └── folder.js            # Create/delete folders
+├── linkedin/                # LinkedIn digest (Outlook mail + pasted feed)
+│   ├── index.js             # LinkedIn tool exports
+│   ├── digest-from-email.js # Summarize LinkedIn notification email
+│   ├── summarize-feed.js    # Summarize pasted home-feed items
+│   ├── summarize.js         # Digest builder
+│   ├── classify.js          # Notification type / theme classification
+│   └── setup.js             # Folder + inbox rule
 ├── power-automate/          # Power Automate functionality
 │   ├── index.js             # Power Automate exports
 │   ├── flow-api.js          # Flow API client
@@ -73,6 +81,7 @@ A comprehensive MCP (Model Context Protocol) server that connects Claude with Mi
 - **Calendar Management**: List, create, accept, decline, and delete calendar events
 - **OneDrive Integration**: List, search, upload, download, and share files
 - **Power Automate**: List environments/flows, trigger flows, view run history
+- **LinkedIn digest**: Daily summary of LinkedIn emails in Outlook; optional pasted-feed summary
 - **Modular Structure**: Clean separation of concerns for maintainability
 - **Test Mode**: Simulated responses for testing without real API calls
 
@@ -117,6 +126,17 @@ A comprehensive MCP (Model Context Protocol) server that connects Claude with Mi
 | `flow-run` | Trigger a manual flow |
 | `flow-list-runs` | Get flow run history |
 | `flow-toggle` | Enable/disable a flow |
+
+### LinkedIn digest (via Outlook)
+LinkedIn does not offer a public API for a member's algorithmic home feed. Do **not** give this server a LinkedIn password. The supported continuous path is Outlook mail that LinkedIn already sends.
+
+| Tool | Description |
+|------|-------------|
+| `linkedin-setup-inbox` | Create a `LinkedIn` folder and a rule (`sender contains linkedin.com`) |
+| `linkedin-email-digest` | Summarize LinkedIn notification / message / job / news email (default: last 24h) |
+| `linkedin-summarize-feed` | Summarize posts you paste (for the real home feed) |
+
+**Daily loop:** enable LinkedIn email notifications → run `linkedin-setup-inbox` once → each morning call `linkedin-email-digest` with `hours=24`. Paste notable home-feed posts into `linkedin-summarize-feed` when you want that layer too.
 
 ## Quick Start
 
